@@ -4,6 +4,7 @@ import { useAuth } from "./context/AuthContext";
 
 import Navbar from "./components/Navbar";
 import LoadingSpinner from "./components/common/LoadingSpinner";
+import Chatbot from "./components/Chatbot";
 
 /* ================= AUTH ================= */
 const Login = lazy(() => import("./components/Auth/Login"));
@@ -13,33 +14,15 @@ const Register = lazy(() => import("./components/Auth/Register"));
 const Dashboard = lazy(() => import("./components/Dashboard"));
 
 /* ================= LOANS ================= */
-const LoanDashboard = lazy(() =>
-  import("./components/Auth/Loans/LoanDashboard")
-);
-const Bankloan = lazy(() =>
-  import("./components/Auth/Loans/Bankloan")
-);
-const CreditCardLoan = lazy(() =>
-  import("./components/Auth/Loans/CreditCardLoan")
-);
-const Homeloan = lazy(() =>
-  import("./components/Auth/Loans/Homeloan")
-);
-const VehicleLoan = lazy(() =>
-  import("./components/Auth/Loans/VehicleLoan")
-);
-const Goldloan = lazy(() =>
-  import("./components/Auth/Loans/Goldloan")
-);
-const Personalloan = lazy(() =>
-  import("./components/Auth/Loans/Personalloan")
-);
-const EducationLoan = lazy(() =>
-  import("./components/Auth/Loans/EducationLoan")
-);
-const BusinessLoan = lazy(() =>
-  import("./components/Auth/Loans/BusinessLoan")
-);
+const LoanDashboard = lazy(() => import("./components/Auth/Loans/LoanDashboard"));
+const Bankloan = lazy(() => import("./components/Auth/Loans/Bankloan"));
+const CreditCardLoan = lazy(() => import("./components/Auth/Loans/CreditCardLoan"));
+const Homeloan = lazy(() => import("./components/Auth/Loans/Homeloan"));
+const VehicleLoan = lazy(() => import("./components/Auth/Loans/VehicleLoan"));
+const Goldloan = lazy(() => import("./components/Auth/Loans/Goldloan"));
+const Personalloan = lazy(() => import("./components/Auth/Loans/Personalloan"));
+const EducationLoan = lazy(() => import("./components/Auth/Loans/EducationLoan"));
+const BusinessLoan = lazy(() => import("./components/Auth/Loans/BusinessLoan"));
 
 /* ================= INSURANCE ================= */
 const InsuranceDashboard = lazy(() =>
@@ -76,9 +59,8 @@ const PreviousYearQuestions = lazy(() =>
 );
 
 function App() {
-  const { user, loading } = useAuth(); // ✅ FIXED
+  const { user, loading } = useAuth();
 
-  // ✅ WAIT UNTIL AUTH LOADS
   if (loading) {
     return <LoadingSpinner />;
   }
@@ -90,17 +72,17 @@ function App() {
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
 
-          {/* ================= AUTH ================= */}
+          {/* AUTH */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* ================= HOME ================= */}
+          {/* HOME */}
           <Route
             path="/"
             element={user ? <Dashboard /> : <Navigate to="/login" />}
           />
 
-          {/* ================= LOANS ================= */}
+          {/* LOANS */}
           <Route path="/loans" element={user ? <LoanDashboard /> : <Navigate to="/login" />} />
           <Route path="/loans/bank" element={user ? <Bankloan /> : <Navigate to="/login" />} />
           <Route path="/loans/credit-card" element={user ? <CreditCardLoan /> : <Navigate to="/login" />} />
@@ -111,29 +93,30 @@ function App() {
           <Route path="/loans/education" element={user ? <EducationLoan /> : <Navigate to="/login" />} />
           <Route path="/loans/business" element={user ? <BusinessLoan /> : <Navigate to="/login" />} />
 
-          {/* ================= INSURANCE ================= */}
+          {/* INSURANCE */}
           <Route path="/insurance" element={user ? <InsuranceDashboard /> : <Navigate to="/login" />} />
           <Route path="/insurance/medical" element={user ? <MedicalInsurance /> : <Navigate to="/login" />} />
           <Route path="/insurance/disability" element={user ? <DisabilityInsurance /> : <Navigate to="/login" />} />
           <Route path="/insurance/senior" element={user ? <SeniorCitizenInsurance /> : <Navigate to="/login" />} />
 
-          {/* ================= JOBS ================= */}
+          {/* JOBS */}
           <Route path="/jobs" element={user ? <JobDashboard /> : <Navigate to="/login" />} />
           <Route path="/jobs/government" element={user ? <GovernmentJobs /> : <Navigate to="/login" />} />
           <Route path="/jobs/it" element={user ? <ITJobs /> : <Navigate to="/login" />} />
-
-          {/* ✅ FIXED ROUTES */}
           <Route path="/jobs/upsc-apply" element={user ? <UPSC /> : <Navigate to="/login" />} />
           <Route path="/jobs/tnpsc-apply" element={user ? <TNPSC /> : <Navigate to="/login" />} />
           <Route path="/jobs/previous-year" element={user ? <PreviousYearQuestions /> : <Navigate to="/login" />} />
 
-          {/* ================= FALLBACK ================= */}
+          {/* FALLBACK */}
           <Route path="*" element={<Navigate to="/login" />} />
 
         </Routes>
       </Suspense>
+
+      {/* ✅ CHATBOT FIXED HERE */}
+      <Chatbot />
     </>
   );
 }
 
-export default App;
+export default App; 
